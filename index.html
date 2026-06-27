@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Singapore Projects</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1B3A5C;
+    --navy-deep: #122943;
+    --teal: #2E8B8B;
+    --ink: #1B2B33;
+    --ink-soft: #5B6B72;
+    --line: #1B3A5C;
+    --page: #F4F7F9;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--page);
+    font-family: 'Inter', sans-serif;
+    color: var(--ink);
+  }
+
+  .sheet {
+    max-width: 980px;
+    margin: 0 auto;
+    background: #FFFFFF;
+    padding: 0 0 40px;
+  }
+
+  /* ---------- HEADER ---------- */
+  .header {
+    text-align: center;
+    padding: 40px 40px 22px;
+  }
+  h1.title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 38px;
+    letter-spacing: 0.01em;
+    color: var(--navy-deep);
+    margin: 0 0 8px;
+  }
+  .subtitle {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    color: var(--teal);
+    text-transform: uppercase;
+    margin: 0;
+  }
+
+  /* ---------- INTRO BANNER ---------- */
+  .banner {
+    margin: 22px 40px 30px;
+    border: 1px solid #D9E6EC;
+    border-radius: 10px;
+    background: #F7FBFC;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 18px 24px;
+  }
+  .flag {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex: 0 0 64px;
+    border: 1px solid #E0E0E0;
+  }
+  .flag svg { display: block; width: 100%; height: 100%; }
+  .banner p {
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0;
+    flex: 1;
+  }
+  .banner-stats {
+    display: flex;
+    gap: 22px;
+    flex: 0 0 auto;
+  }
+  .bstat { text-align: center; }
+  .bstat-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 26px;
+    color: var(--navy-deep);
+    line-height: 1;
+  }
+  .bstat-label {
+    font-size: 9.5px;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-top: 2px;
+  }
+
+  /* ---------- TIMELINE ---------- */
+  .timeline-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    color: var(--navy-deep);
+    text-transform: uppercase;
+    margin: 0 0 18px 40px;
+  }
+
+  .timeline {
+    position: relative;
+    padding: 0 40px;
+  }
+
+  .spine {
+    position: absolute;
+    left: 78px;
+    top: 6px;
+    bottom: 30px;
+    width: 3px;
+    background: var(--navy);
+    border-radius: 2px;
+  }
+
+  .row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 64px 64px 1fr 168px;
+    column-gap: 18px;
+    align-items: center;
+    padding: 14px 18px;
+    border-radius: 10px;
+    margin-bottom: 6px;
+  }
+
+  .year-badge {
+    grid-column: 1;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    text-align: center;
+    line-height: 1.1;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 0 0 5px #FFFFFF;
+  }
+
+  .icon-badge {
+    grid-column: 2;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #FFFFFF;
+    border: 2.5px solid var(--row-accent, var(--teal));
+    z-index: 2;
+  }
+  .icon-badge svg { width: 28px; height: 28px; }
+
+  .content .ctitle {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 16.5px;
+    color: var(--ink);
+    line-height: 1.25;
+    margin: 0 0 4px;
+  }
+  .content .cdesc {
+    font-size: 12.3px;
+    color: var(--ink-soft);
+    line-height: 1.45;
+    margin: 0;
+    padding-left: 14px;
+    position: relative;
+  }
+  .content .cdesc::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: var(--row-accent, var(--teal));
+    font-weight: 700;
+  }
+
+  .client {
+    grid-column: 4;
+    font-size: 12.5px;
+    color: var(--navy-deep);
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: left;
+  }
+
+  /* alternating pastel backgrounds, cycling through a palette like the reference */
+  .row.c1 { background: #EAF1F7; --row-accent: #2E6FA3; }
+  .row.c2 { background: #EAF6F0; --row-accent: #2E8B6B; }
+  .row.c3 { background: #FBEFE6; --row-accent: #D98E3D; }
+  .row.c4 { background: #F1EDF7; --row-accent: #7A5FA8; }
+  .row.c5 { background: #EAF6F4; --row-accent: #2E8B8B; }
+
+  /* ---------- FOOTER NOTE ---------- */
+  .footer-note {
+    margin: 28px 40px 0;
+    border: 1px solid #D9E6EC;
+    border-radius: 10px;
+    background: #F7FBFC;
+    padding: 16px 22px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .footer-note .ficon {
+    width: 36px; height: 36px; flex: 0 0 36px;
+    border-radius: 50%;
+    background: var(--navy);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .footer-note .ficon svg { width: 18px; height: 18px; }
+  .footer-note p {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+
+  @media (max-width: 700px) {
+    .row { grid-template-columns: 48px 48px 1fr; }
+    .client { grid-column: 1 / -1; padding-left: 0; margin-top: 6px; }
+    .year-badge { width: 48px; height: 48px; font-size: 12px; }
+    .icon-badge { width: 44px; height: 44px; }
+    .icon-badge svg { width: 22px; height: 22px; }
+    .banner { flex-direction: column; align-items: flex-start; }
+    .banner-stats { align-self: stretch; justify-content: space-around; }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <div class="header">
+    <h1 class="title">SINGAPORE KEY PROJECTS &ndash; CHRONOLOGICAL TIMELINE</h1>
+    <p class="subtitle">Selected Projects (By Project Start Year, Most Recent First)</p>
+  </div>
+
+  <div class="banner">
+    <div class="flag">
+      <svg viewBox="0 0 60 60"><rect width="60" height="30" fill="#EF3340"/><rect y="30" width="60" height="30" fill="#FFFFFF"/></svg>
+    </div>
+    <p>A curated timeline of major water resources, flood modelling, and coastal climate adaptation projects delivered for Singapore government agencies and their engineering partners over nearly two decades.</p>
+    <div class="banner-stats">
+      <div class="bstat"><div class="bstat-num">21</div><div class="bstat-label">Projects</div></div>
+      <div class="bstat"><div class="bstat-num">19</div><div class="bstat-label">Years</div></div>
+    </div>
+  </div>
+
+  <p class="timeline-label">Project Start Year</p>
+
+  <div class="timeline">
+    <div class="spine"></div>
+
+    <!-- 2023-2025 Coastal Barriers -->
+    <div class="row c1">
+      <div class="year-badge">2023<br>&ndash;2025</div>
+      <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="#2E6FA3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18c1.5 1.5 3 1.5 4.5 0s3-1.5 4.5 0 3 1.5 4.5 0 3-1.5 4.5 0"/><path d="M2 12h20"/><rect x="4" y="6" width="4" height="6" rx="0.5"/><rect x="10" y="4" width="4" height="8" rx="0.5"/><rect x="16" y="7" width="4" height="5" rx="0.5"/></svg></div>
+      <div class="content">
+        <p class="ctitle">Feasibility Study &ndash; Coastal Barriers for South-West Coast of Singapore (Independent Consultant)</p>
+        <p class="cdesc">1D-2D coastal and inland flood modelling using MIKE+ models for coastal protection scenarios; calibration and validation of models, and guidance of junior modellers; capacity building.</p>
+      </div>
+      <div class="client">Haskoning Singapore</div>
+    </div>
+
+    <!-- 2023-2025 Climate Change Adaptation NW Coast -->
+    <div class="row c2">
+      <div class="year-badge">2023<br>&ndash;2025</div>
+      <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="#2E8B6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.6-2"/><path d="M5.5 10A4.5 4.5 0 0 0 5 19"/><path d="M8 13l4-4 4 4"/></svg></div>
+      <div class="content">
+        <p class="ctitle">Professional Engineering Services &ndash; Climate Change Adaptation Study, Northwest Coast of Singapore (Independent Consultant)</p>
+        <p class="cdesc">Setup, calibration, and validation of 1D-2D coastal and inland flood models using MIKE+ (MIKE 1D-2D, MIKE FLOOD); expert advice and technical reporting for PUB submission.</p>
+      </div>
+      <div class="client">Haskoning Singapore</div>
+    </div>
+
+    <!-- 2022-2023 Coastal Protection City-East -->
+    <div class="row c3">
+      <div class="year-badge">2022<br>&ndash;2023</div>
+      <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="#D98E3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v9h14v-9"/><path d="M9 19v-5h6v5"/></svg></div>
+      <div class="content">
+        <p class="ctitle">Coastal Protection Study &ndash; City-East Coast Inland 1D-2D Flood Modelling (Independent Consultant)</p>
+        <p class="cdesc">1D-2D flood model setup in SOBEK for coastal-inland flood protection study; calibration and validation; guidance of junior modellers and feasibility assessment.</p>
+      </div>
+      <div class="client">Haskoning Singapore</div>
+    </div>
+	
+	<!-- 2021-2022 NS square -->
+    <div class="row c1">
+      <div class="year-badge">2021<br>&ndash;2022</div>
+      <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="#2E6FA3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18c1.5 1.5 3 1.5 4.5 0s3-1.5 4.5 0 3 1.5 4.5 0 3-1.5 4.5 0"/><path d="M2 12h20"/><rect x="4" y="6" width="4" height="6" rx="0.5"/><rect x="10" y="4" width="4" height="8" rx="0.5"/><rect x="16" y="7" width="4" height="5" rx="0.5"/></svg></div>
+      <div class="content">
+        <p class="ctitle">NS Square Development &ndash; Hydraulic Study & Assessment (W+B Singapore)</p>
+        <p class="cdesc">Backwater impact study on Stamford Canal due to NS Square development using SOBEK 1D model; Hydraulic force analysis from drainage discharges on floating and fixed structures adjacent to site</p>
+      </div>
+      <div class="client">Witteveen+Bos Singapore</div>
+    </div>
+
+    <!-- 2017-2018 HDB Precinct Validation -->
+    <div class="row c4">
+      <div class="year-badge">2017<br>&ndash;2018</div>
+      <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="#7A5FA8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M6 21V9l6-5 6 5v12"/><path d="M10 21v-6h4v6"/></svg></div>
+      <div class="content">
+        <p class="ctitle">Validation &amp; Verification of Urban Water Model for Existing HDB Precinct (LID/ABC) (DHI Singapore)</p>
+        <p class="cdesc">Oversight and direction of project team assessing Low Impact Design (LID) / Active Beautiful Clean (ABC) features; urban water modelling using MIKE URBAN.</p>
+      </div>
+      <div class="client">HDB Singapore</div>
+    </div>
+
+    <!-- 2015-2016 DSTA -->
+    <div class="row c5">
+      <div class="year-badge">2015<br>&ndash;2016</div>
+      <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="#2E8B8B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg></div>
+      <div class="content">
+        <p class="ctitle">Site-Specific Engineering Study (SSES Study) &ndash; Flood &amp; Climate Change Modelling (DHI Singapore)</p>
+        <p class="cdesc">Supervision and review of flood modelling and climate change mitigation/adaptation measures; management of modelling team, client reporting, and quality assurance.</p>
+      </div>
+      <div class="client">Surbana / DSTA Singapore</div>
+    </div>
+
+    <!-- 2015-2016 Flood Risk Maps -->
+    <div class="row c1">
+      <div class="year-badge">2015<br>&ndash;2016</div>
+      <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="#2E6FA3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l-6 3V5l6-3 6 3 6-3v16l-6 3-6-3z"/><path d="M9 2v16"/><path d="M15 5v16"/></svg></div>
+      <div class="content">
+        <p class="ctitle">Climate Change on Inland &amp; Coastal Flooding &ndash; Flood Risk Maps (DHI Singapore)</p>
+        <p class="cdesc">Supervision and review of flood risk map generation for climate change impact scenarios across Singapore catchments.</p>
+      </div>
+      <div class="client">PUB Singapore</div>
+    </div>
+
+    <!-- 2014-2016 Saltwater Intrusion -->
+    <div class="row c2">
+      <div class="year-badge">2014<br>&ndash;2016</div>
+      <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="#2E8B6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c3 4 5 7.5 5 10.5a5 5 0 0 1-10 0C7 9.5 9 6 12 2z"/></svg></div>
+      <div class="content">
+        <p class="ctitle">Climate Change Impact on Coastal Reservoirs &ndash; Saltwater Intrusion Study (DHI Singapore)</p>
+        <p class="cdesc">Salinity impact modelling on coastal reservoirs due to sea level rise and climate change using MIKE SHE and FEFLOW.</p>
+      </div>
+      <div class="client">PUB Singapore</div>
+    </div>
+
+    <!-- 2013-2017 BCA Coastal Adaptation -->
+    <div class="row c3">
+      <div class="year-badge">2013<br>&ndash;2017</div>
+      <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="#D98E3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16c1.5-2 3-3 5-3s3.5 1 5 3 3.5 3 5 3 3.5-1 5-3"/><path d="M2 11c1.5-2 3-3 5-3s3.5 1 5 3 3.5 3 5 3 3.5-1 5-3"/></svg></div>
+      <div class="content">
+        <p class="ctitle">Coastal Adaptation Study (CAS Project) &ndash; Consultancy Services (DHI Singapore)</p>
+        <p class="cdesc">Flood modelling management for coastal adaptation measures including sea level rise scenarios; long-term monitoring programme design and implementation.</p>
+      </div>
+      <div class="client">BCA Singapore</div>
+    </div>
+
+    <!-- 2013-2016 Groundwater Jurong -->
+    <div class="row c4">
+      <div class="year-badge">2013<br>&ndash;2016</div>
+      <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="#7A5FA8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+      <div class="content">
+        <p class="ctitle">Groundwater Resource Assessment &ndash; Jurong Formation (DHI Singapore)</p>
+        <p class="cdesc">Groundwater modelling using MIKE SHE and FEFLOW to assess feasibility of groundwater resources; drilling pre-feasibility assessment.</p>
+      </div>
+      <div class="client">PUB Singapore</div>
+    </div>
+
+    <!-- 2013-2015 Labrador/Marina Site Study -->
+    <div class="row c5">
+      <div class="year-badge">2013<br>&ndash;2015</div>
+      <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="#2E8B8B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V11l4-3 4 3v10"/><path d="M13 21v-7l3-2 3 2v7"/></svg></div>
+      <div class="content">
+        <p class="ctitle">Site-Specific Engineering Study (SSES Study) &ndash; Labrador Park, Marina South, Marina East, East Coast (DHI Singapore)</p>
+        <p class="cdesc">Flood risk assessment for projected transient sea level rise in coastal catchments; development of adaptation options to mitigate coastal and inland flooding.</p>
+      </div>
+      <div class="client">Surbana / BCA / PUB Singapore</div>
+    </div>
+
+    <!-- 2013 HDB Estate LID/WSUD -->
+    <div class="row c1">
+      <div class="year-badge">2013</div>
+      <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="#2E6FA3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M6 21V9l6-5 6 5v12"/><path d="M9 13h.01M12 13h.01M15 13h.01M9 17h.01M12 17h.01M15 17h.01"/></svg></div>
+      <div class="content">
+        <p class="ctitle">Urban Water Management Modelling &ndash; HDB Estate (LID/WSUD) (DHI Singapore)</p>
+        <p class="cdesc">MIKE URBAN model development for HDB estate; investigation of WSUD design features to reduce peak runoff; assessment of ABC water features integration.</p>
+      </div>
+      <div class="client">HDB Singapore</div>
+    </div>
+
+    <!-- 2011-2015 Urban Flood Mgmt Rainfall -->
+    <div class="row c2">
+      <div class="year-badge">2011<br>&ndash;2015</div>
+      <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="#2E8B6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 18a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.6-2A4.5 4.5 0 0 0 6.5 18h11z"/><path d="M9 21l-1 2M13 21l-1 2M17 21l-1 2"/></svg></div>
+      <div class="content">
+        <p class="ctitle">Urban Flood Management System &ndash; Rainfall Monitoring &amp; Real-time Forecasting (DHI Singapore)</p>
+        <p class="cdesc">Validation of X-Band radar system for real-time rainfall/water level monitoring and flood forecasting over Marina catchment using MIKE software.</p>
+      </div>
+      <div class="client">PUB Singapore</div>
+    </div>
+
+    <!-- 2011-2012 Flood Risk Mapping NUS/NEA/PUB/BCA -->
+    <div class="row c3">
+      <div class="year-badge">2011<br>&ndash;2012</div>
+      <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="#D98E3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2V6z"/><path d="M9 4v14M15 6v14"/></svg></div>
+      <div class="content">
+        <p class="ctitle">Flood Risk Mapping Study (RMS Project) for Climate Change Scenarios &amp; Urban Flood Mapping (DHI Singapore)</p>
+        <p class="cdesc">Investigation of climate change effects on flood risk; generation of flood risk maps for various scenarios; urban flood mapping across Singapore catchments.</p>
+      </div>
+      <div class="client">NUS / NEA / PUB / BCA Singapore</div>
+    </div>
+
+    <!-- 2010-2011 Water Level Image Analysis -->
+    <div class="row c4">
+      <div class="year-badge">2010<br>&ndash;2011</div>
+      <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="#7A5FA8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="1.5"/><circle cx="12" cy="10.5" r="3.2"/><path d="M3 19h18"/></svg></div>
+      <div class="content">
+        <p class="ctitle">Water Level Monitoring using Image Analysis Technique (DHI Singapore)</p>
+        <p class="cdesc">Real-time water level monitoring in drains using image analysis technique; system development and performance evaluation.</p>
+      </div>
+      <div class="client">PUB Singapore</div>
+    </div>
+
+    <!-- 2009-2010 Adaptive Reservoir System -->
+    <div class="row c5">
+      <div class="year-badge">2009<br>&ndash;2010</div>
+      <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="#2E8B8B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14c1.2-3 3-5 8-5s6.8 2 8 5"/><path d="M4 14a8 8 0 0 0 16 0"/><circle cx="12" cy="9" r="1"/></svg></div>
+      <div class="content">
+        <p class="ctitle">Adaptive Multi-Reservoir Objective System (PUB)</p>
+        <p class="cdesc">Development of reservoir management system to maximise water yield, maintain water quality, and prevent flooding in Singapore.</p>
+      </div>
+      <div class="client">PUB Singapore</div>
+    </div>
+
+    <!-- 2009 WaterSavr Pilot -->
+    <div class="row c1">
+      <div class="year-badge">2009</div>
+      <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="#2E6FA3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c3 4 5 7.5 5 10.5a5 5 0 0 1-10 0C7 9.5 9 6 12 2z"/><path d="M9.5 12.5a2.5 2.5 0 0 0 2.5 2.5"/></svg></div>
+      <div class="content">
+        <p class="ctitle">Pilot Trial &ndash; WaterSavr Evaporation Control on Reservoir (PUB)</p>
+        <p class="cdesc">Investigation of evaporation control product effectiveness; estimation of evaporation rate reduction over tropical reservoir.</p>
+      </div>
+      <div class="client">PUB Singapore</div>
+    </div>
+
+    <!-- 2008-2009 Boating Warning -->
+    <div class="row c2">
+      <div class="year-badge">2008<br>&ndash;2009</div>
+      <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="#2E8B6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18l1.5-5h15L21 18"/><path d="M6 13V8h4l2-3 2 3h2v5"/><path d="M2 21c1.5-1.5 3-1.5 4.5 0s3 1.5 4.5 0 3-1.5 4.5 0 3 1.5 4.5 0"/></svg></div>
+      <div class="content">
+        <p class="ctitle">Real-time Warning System for Boating Activities &ndash; Sg. Ulu Pandan (PUB)</p>
+        <p class="cdesc">Project management; hydraulic analysis and system setup for real-time flood warning for boating activities.</p>
+      </div>
+      <div class="client">PUB Singapore</div>
+    </div>
+
+    <!-- 2007-2010 Stormwater Drain Checks -->
+    <div class="row c3">
+      <div class="year-badge">2007<br>&ndash;2010</div>
+      <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="#D98E3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8a5 5 0 0 0-10 0c-2.5 0-4 1.8-4 4s1.5 4 4 4h11a4 4 0 0 0 0-8h-1z"/><path d="M8 19l1-3M12 19l1-3M16 19l1-3"/></svg></div>
+      <div class="content">
+        <p class="ctitle">Stormwater Drain Design Checks, Hydrologic &amp; Hydraulic Analysis, Water Quality Modelling (PUB)</p>
+        <p class="cdesc">Hydraulic and hydrologic simulations using SOBEK, MIKE 11, GIS (ArcGIS/ArcInfo), Delft3D; design checks, drainage capacity assessment, water quality modelling.</p>
+      </div>
+      <div class="client">PUB Singapore</div>
+    </div>
+
+    <!-- 2007-2009 Wireless Monitoring -->
+    <div class="row c4">
+      <div class="year-badge">2007<br>&ndash;2009</div>
+      <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="#7A5FA8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/><path d="M8.5 13.5a5 5 0 0 1 7 0"/><path d="M5.5 10.5a9 9 0 0 1 13 0"/></svg></div>
+      <div class="content">
+        <p class="ctitle">Wireless Water Level &amp; Flow Monitoring System in Drains (PUB)</p>
+        <p class="cdesc">Installation, operation, and maintenance of wireless water level and flow monitoring systems across Singapore drain network.</p>
+      </div>
+      <div class="client">PUB Singapore</div>
+    </div>
+
+    <!-- 2007-2008 Video Surveillance -->
+    <div class="row c5">
+      <div class="year-badge">2007<br>&ndash;2008</div>
+      <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="#2E8B8B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="1.5"/><path d="M16 10l5-3v10l-5-3"/></svg></div>
+      <div class="content">
+        <p class="ctitle">Real-time Digital Video Surveillance in Drains (PUB)</p>
+        <p class="cdesc">Installation, operation, and maintenance of camera surveillance system for online drain condition monitoring during heavy storm events.</p>
+      </div>
+      <div class="client">PUB Singapore</div>
+    </div>
+
+  </div>
+
+  <div class="footer-note">
+    <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.5" fill="#FFFFFF"/></svg></div>
+    <p>These projects span nearly two decades of continuous contribution to Singapore&rsquo;s water resources management, flood risk assessment, climate change adaptation, and urban water solutions.</p>
+  </div>
+
+</div>
+</body>
+</html>
